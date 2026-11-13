@@ -376,14 +376,39 @@ void cv1::saveImage() {
         QMessageBox::warning(this, u8"ß÷",u8"±£´æÊ§°Ü");
     }
 }
-//Í¼ÏñÅòÕÍ
-void cv1::dilateImage() {
 
-}
 //Í¼Ïñ¸¯Ê´
+
 void cv1::erodeImage() {
     if (originalImage.empty()) {
         QMessageBox::warning(this, u8"ß÷", u8"ÏÈ´ò¿ªÍ¼Æ¬");
         return;
     }
+
+    cv::Mat kernel = cv::getStructuringElement(
+        cv::MORPH_RECT,
+        cv::Size(3,3)
+    );
+    cv::Mat result;
+    cv::erode(currentImage, result, kernel);
+    currentImage = result.clone();
+    displayImage(currentImage);
+}
+
+//Í¼ÏñÅòÕÍ
+
+void cv1::dilateImage() {
+    if (originalImage.empty()) {
+        QMessageBox::warning(this, u8"ß÷", u8"ÏÈ´ò¿ªÍ¼Æ¬");
+        return;
+    }
+
+    cv::Mat kernel = cv::getStructuringElement(
+        cv::MORPH_RECT,
+        cv::Size(3, 3)
+    );
+    cv::Mat result;
+    cv::dilate(currentImage, result, kernel);
+    currentImage = result.clone();
+    displayImage(currentImage);
 }
