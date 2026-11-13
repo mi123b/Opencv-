@@ -13,22 +13,38 @@ cv1::cv1(QWidget *parent)
 {
     ui.setupUi(this);
     connect(ui.openButton, &QPushButton::clicked, this, &cv1::openImage);
+
     connect(ui.btnGray, &QPushButton::clicked, this, &cv1::grayImage);
+
     connect(ui.fristbtn, &QPushButton::clicked, this, &cv1::fristImage);
+
     connect(ui.btntwo, &QPushButton::clicked, this, &cv1::twoImage);
+
     connect(ui.btn_two, &QPushButton::clicked, this, &cv1::two_Image);
+
     connect(ui.twoSlider, &QSlider::valueChanged, this, &cv1::thresholdImage);
+
     connect(ui.gaussianbtn, &QPushButton::clicked, this, &cv1::gaussianImage);
+
     connect(ui.medianbtn, &QPushButton::clicked, this, &cv1::medianImage);
+
     connect(ui.bilateralbtn, &QPushButton::clicked, this, &cv1::bilateralImage);
+
     connect(ui.cannybtn, &QPushButton::clicked, this, &cv1::cannyImage);
+
     ui.cannymaxSlider->setTracking(false);
     ui.cannyminSlider->setTracking(false);
+
     connect(ui.cannymaxSlider, &QSlider::valueChanged, this, &cv1::cannySliderImage);
     connect(ui.cannyminSlider, &QSlider::valueChanged, this, &cv1::cannySliderImage);
+
     connect(ui.savebtn, &QPushButton::clicked, this, &cv1::saveImage);
+
     connect(ui.medianbtn, &QPushButton::clicked, this, &cv1::medianImage);
+
     connect(ui.erodebtn, &QPushButton::clicked, this, &cv1::erodeImage);
+
+    connect(ui.dilatebtn, &QPushButton::clicked, this, &cv1::dilateImage);
 }
 
 cv1::~cv1()
@@ -396,7 +412,6 @@ void cv1::erodeImage() {
 }
 
 //Í¼ÏñÅòÕÍ
-
 void cv1::dilateImage() {
     if (originalImage.empty()) {
         QMessageBox::warning(this, u8"ß÷", u8"ÏÈ´ò¿ªÍ¼Æ¬");
@@ -405,7 +420,7 @@ void cv1::dilateImage() {
 
     cv::Mat kernel = cv::getStructuringElement(
         cv::MORPH_RECT,
-        cv::Size(3, 3)
+        cv::Size(5, 5)
     );
     cv::Mat result;
     cv::dilate(currentImage, result, kernel);
