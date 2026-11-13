@@ -20,7 +20,7 @@
       <x>6</x>
       <y>35</y>
       <width>1218</width>
-      <height>401</height>
+      <height>406</height>
      </rect>
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
@@ -109,6 +109,20 @@
           <widget class="QPushButton" name="erodebtn">
            <property name="text">
             <string>图像腐蚀</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="openingbtn">
+           <property name="text">
+            <string>开运算</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="closingbtn">
+           <property name="text">
+            <string>闭运算</string>
            </property>
           </widget>
          </item>

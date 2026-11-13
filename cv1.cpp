@@ -45,6 +45,9 @@ cv1::cv1(QWidget *parent)
     connect(ui.erodebtn, &QPushButton::clicked, this, &cv1::erodeImage);
 
     connect(ui.dilatebtn, &QPushButton::clicked, this, &cv1::dilateImage);
+
+    connect(ui.openingbtn, &QPushButton::clicked, this, &cv1::openingImage);
+    connect(ui.closingbtn, &QPushButton::clicked, this, &cv1::closingImage);
 }
 
 cv1::~cv1()
@@ -420,10 +423,44 @@ void cv1::dilateImage() {
 
     cv::Mat kernel = cv::getStructuringElement(
         cv::MORPH_RECT,
-        cv::Size(5, 5)
+        cv::Size(3, 3)
     );
     cv::Mat result;
     cv::dilate(currentImage, result, kernel);
+    currentImage = result.clone();
+    displayImage(currentImage);
+}
+//开运算
+void cv1::openingImage() {
+    if (originalImage.empty())
+    {
+        QMessageBox::warning(this, u8"提示", u8"请先打开图片！");
+        return;
+    }
+
+    cv::Mat kernel = cv::getStructuringElement(
+        cv::MORPH_RECT,
+        cv::Size(3, 3)
+    );
+    cv::Mat result;
+    cv::morphologyEx(currentImage, result, cv::MORPH_OPEN, kernel);
+    currentImage = result.clone();
+    displayImage(currentImage);
+}
+//闭运算
+void cv1::closingImage() {
+    if (originalImage.empty())
+    {
+        QMessageBox::warning(this, u8"提示", u8"请先打开图片！");
+        return;
+    }
+
+    cv::Mat kernel = cv::getStructuringElement(
+        cv::MORPH_RECT,
+        cv::Size(3, 3)
+    );
+    cv::Mat result;
+    cv::morphologyEx(currentImage, result, cv::MORPH_CLOSE, kernel);
     currentImage = result.clone();
     displayImage(currentImage);
 }

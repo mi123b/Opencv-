@@ -27,6 +27,8 @@ public slots:
     void saveImage();
     void dilateImage();
     void erodeImage();
+    void openingImage();
+    void closingImage();
 private:
     Ui::cv1Class ui;
     cv::Mat originalImage;
