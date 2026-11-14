@@ -7,6 +7,7 @@
 #include <QResizeEvent>
 #include <QSlider>
 #include <QFileInfo>
+#include<QDebug>
 //信号槽
 cv1::cv1(QWidget *parent)
     : QMainWindow(parent)
@@ -494,14 +495,49 @@ void cv1::contoursImage() {
     cv::Mat result;
     cv::cvtColor(binaryImage, result, cv::COLOR_GRAY2BGR);
 
-    cv::drawContours(
+    /*cv::drawContours(
         result,//绘制的图片
         contours,//轮廓
         -1,//全部绘制：0：只绘制第一个，1：只绘制第二个，如此递推
         cv::Scalar(0, 0, 255),//BGR
         1//线宽
     );
+    */
+    for (int i = 0; i < contours.size(); i++)
+    {
+        //计算面积
+        double area = cv::contourArea(contours[i]);
+        //计算周长
+        double perimeter = cv::arcLength(contours[i], true);
+        qDebug() << u8"第" << i + 1 << u8"个轮廓";
+        qDebug() << u8"面积：" << area;
+        qDebug() << u8"周长：" << perimeter;
+    }
+/*
+    for (int i = 0; i < contours.size(); i++) {
+        cv::Rect rect = cv::boundingRect(contours[i]);
 
+        cv::rectangle(
+            result,
+            rect,
+            cv::Scalar(0, 200, 0),
+            1
+        );
+    }
+*/
+    for (int i = 0; i < contours.size(); i++) {
+        cv::RotatedRect box = cv::minAreaRect(contours[i]);
+        cv::Point2f vertices[4];
+        box.points(vertices);
+        double area = cv::contourArea(contours[i]);
+        if (area < 1000) {
+            continue;
+        }
+        for (int j = 0; j < 4; j++)
+        {
+            cv::line(result, vertices[j], vertices[(j + 1) % 4], cv::Scalar(0, 0, 255), 3);
+        }
+    }
     currentImage = result.clone();
     displayImage(currentImage);
 
