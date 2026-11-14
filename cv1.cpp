@@ -495,11 +495,11 @@ void cv1::contoursImage() {
     cv::cvtColor(binaryImage, result, cv::COLOR_GRAY2BGR);
 
     cv::drawContours(
-        result,
-        contours,
-        -1,
-        cv::Scalar(0, 0, 255),
-        2
+        result,//绘制的图片
+        contours,//轮廓
+        -1,//全部绘制：0：只绘制第一个，1：只绘制第二个，如此递推
+        cv::Scalar(0, 0, 255),//BGR
+        1//线宽
     );
 
     currentImage = result.clone();
