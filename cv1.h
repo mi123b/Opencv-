@@ -29,6 +29,7 @@ public slots:
     void erodeImage();
     void openingImage();
     void closingImage();
+    void contoursImage();
 private:
     Ui::cv1Class ui;
     cv::Mat originalImage;

@@ -48,6 +48,8 @@ cv1::cv1(QWidget *parent)
 
     connect(ui.openingbtn, &QPushButton::clicked, this, &cv1::openingImage);
     connect(ui.closingbtn, &QPushButton::clicked, this, &cv1::closingImage);
+
+    connect(ui.contoursbtn, &QPushButton::clicked, this, &cv1::contoursImage);
 }
 
 cv1::~cv1()
@@ -463,4 +465,49 @@ void cv1::closingImage() {
     cv::morphologyEx(currentImage, result, cv::MORPH_CLOSE, kernel);
     currentImage = result.clone();
     displayImage(currentImage);
+}
+//轮廓检测
+void cv1::contoursImage() {
+    if (originalImage.empty())
+    {
+        QMessageBox::warning(this, u8"提示", u8"请先打开图片！");
+        return;
+    }
+
+    cv::Mat grayImage;
+    cv::cvtColor(currentImage, grayImage, cv::COLOR_BGR2GRAY);
+    cv::Mat binaryImage;
+    //这里cv::THRESH_OTSU是让cv自动计算一个比较合适的二值化阈值,可通过thresholdValue来查看值是多少
+    cv::threshold(grayImage, binaryImage, 0, 255, cv::THRESH_BINARY | cv::THRESH_OTSU);
+
+    std::vector<std::vector<cv::Point>>contours;
+    std::vector<cv::Vec4i>hierarchy;
+
+    cv::findContours(
+        binaryImage,
+        contours,
+        hierarchy,
+        cv::RETR_EXTERNAL,
+        cv::CHAIN_APPROX_SIMPLE
+    );
+
+    cv::Mat result;
+    cv::cvtColor(binaryImage, result, cv::COLOR_GRAY2BGR);
+
+    cv::drawContours(
+        result,
+        contours,
+        -1,
+        cv::Scalar(0, 0, 255),
+        2
+    );
+
+    currentImage = result.clone();
+    displayImage(currentImage);
+
+    QMessageBox::information(
+        this,
+        u8"轮廓检测",
+        QString(u8"检测到%1个轮廓").arg(contours.size())
+    );
 }
