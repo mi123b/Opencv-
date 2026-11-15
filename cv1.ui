@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1229</width>
-    <height>509</height>
+    <width>1307</width>
+    <height>586</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -18,9 +18,9 @@
     <property name="geometry">
      <rect>
       <x>6</x>
-      <y>-1</y>
-      <width>1218</width>
-      <height>471</height>
+      <y>19</y>
+      <width>1281</width>
+      <height>511</height>
      </rect>
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
@@ -32,6 +32,13 @@
           <widget class="QPushButton" name="openButton">
            <property name="text">
             <string>打开图片</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="importFoldeerbtn">
+           <property name="text">
+            <string>打开文件夹</string>
            </property>
           </widget>
          </item>
@@ -134,6 +141,9 @@
           </widget>
          </item>
         </layout>
+       </item>
+       <item>
+        <widget class="QListWidget" name="imageListwidget"/>
        </item>
        <item>
         <widget class="QLabel" name="image">
@@ -250,10 +260,16 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1229</width>
+     <width>1307</width>
      <height>21</height>
     </rect>
    </property>
+   <widget class="QMenu" name="openimagemenu">
+    <property name="title">
+     <string>打开图片</string>
+    </property>
+   </widget>
+   <addaction name="openimagemenu"/>
   </widget>
   <widget class="QToolBar" name="mainToolBar">
    <attribute name="toolBarArea">

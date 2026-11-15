@@ -9,12 +9,17 @@
 #include <QFileInfo>
 #include<QDebug>
 #include<string>
+#include <QDir>
 //信号槽
 cv1::cv1(QWidget *parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
     connect(ui.openButton, &QPushButton::clicked, this, &cv1::openImage);
+
+    //反人类设计
+    //connect(ui.openimagemenu, &QMenu::customContextMenuRequested, this, &cv1::openImage);
+    //ui.openimagemenu->setContextMenuPolicy(Qt::CustomContextMenu);
 
     connect(ui.btnGray, &QPushButton::clicked, this, &cv1::grayImage);
 
@@ -52,6 +57,8 @@ cv1::cv1(QWidget *parent)
     connect(ui.closingbtn, &QPushButton::clicked, this, &cv1::closingImage);
 
     connect(ui.contoursbtn, &QPushButton::clicked, this, &cv1::contoursImage);
+    connect(ui.importFoldeerbtn, &QPushButton::clicked, this, &cv1::importImageFolder);
+    connect(ui.imageListwidget, &QListWidget::itemClicked, this, &cv1::onImageItemClicked);
 }
 
 cv1::~cv1()
@@ -106,6 +113,69 @@ void cv1::openImage()
             Qt::SmoothTransformation
         )
     );
+}
+//打开文件夹
+void cv1::importImageFolder() {
+    QString foloderPath = QFileDialog::getExistingDirectory(
+        this,
+        u8"选择文件夹",
+        ""
+    );
+    
+    if (foloderPath.isEmpty()) {
+        return;
+    }
+
+    QDir dir(foloderPath);
+
+    QStringList filters;
+    filters << "*.jpg"
+        << "*.jpeg"
+        << "*.png"
+        << "*.bmp";
+
+    QStringList imageFiles = dir.entryList(
+        filters,
+        QDir::Files,
+        QDir::Name
+    );
+
+    imagePaths.clear();
+
+    ui.imageListwidget->clear();
+
+    for (const QString& fileName : imageFiles)
+    {
+        QString fullPath = dir.absoluteFilePath(fileName);
+
+        imagePaths.append(fullPath);
+
+        ui.imageListwidget->addItem(fileName);
+    }
+}
+//文件夹选择图片
+void cv1::onImageItemClicked(QListWidgetItem* item)
+{
+    int index = ui.imageListwidget->row(item);
+
+    if (index < 0 || index >= imagePaths.size()) {
+        return;
+    }
+
+    QString filePath = imagePaths[index];
+
+    originalImage = cv::imread(
+        filePath.toLocal8Bit().constData()
+    );
+
+    if (originalImage.empty()) {
+        QMessageBox::warning(this, u8"提示", u8"图片读取失败！");
+        return;
+    }
+
+    currentImage = originalImage.clone();
+
+    displayImage(currentImage);
 }
 //显示图片
 void cv1::displayImage(const cv::Mat& image) {

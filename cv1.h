@@ -3,6 +3,8 @@
 #include <QtWidgets/QMainWindow>
 #include "ui_cv1.h"
 #include <opencv2/opencv.hpp>
+#include<QStringList>
+#include <QListWidgetItem>
 
 class cv1 : public QMainWindow
 {
@@ -30,14 +32,16 @@ public slots:
     void openingImage();
     void closingImage();
     void contoursImage();
+    void importImageFolder();
+    void onImageItemClicked(QListWidgetItem* item);
 private:
     Ui::cv1Class ui;
     cv::Mat originalImage;
     cv::Mat currentImage;
     cv::Mat resultImage;
     void displayImage(const cv::Mat& image);
+    QStringList imagePaths;
 protected:
     void resizeEvent(QResizeEvent* event)override;
 
 };
-
