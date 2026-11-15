@@ -176,6 +176,29 @@ void cv1::onImageItemClicked(QListWidgetItem* item)
     currentImage = originalImage.clone();
 
     displayImage(currentImage);
+    QImage origimage;
+    cv::Mat rgbimage;
+    cv::cvtColor(
+        originalImage,
+        rgbimage,
+        cv::COLOR_BGR2RGB
+    );
+    origimage = QImage(
+        rgbimage.data,
+        rgbimage.cols,
+        rgbimage.rows,
+        rgbimage.step,
+        QImage::Format_BGR888
+    ).copy();
+
+    QPixmap Pixmap = QPixmap::fromImage(origimage);
+    ui.orgiimage->setPixmap(
+        Pixmap.scaled(
+            ui.orgiimage->size(),
+            Qt::KeepAspectRatio,
+            Qt::SmoothTransformation
+        )
+    );
 }
 //œ‘ æÕº∆¨
 void cv1::displayImage(const cv::Mat& image) {
