@@ -8,6 +8,7 @@
 #include <QSlider>
 #include <QFileInfo>
 #include<QDebug>
+#include<string>
 //ÐÅºÅ²Û
 cv1::cv1(QWidget *parent)
     : QMainWindow(parent)
@@ -527,17 +528,29 @@ void cv1::contoursImage() {
 */
     for (int i = 0; i < contours.size(); i++) {
         cv::RotatedRect box = cv::minAreaRect(contours[i]);
+
         cv::Point2f vertices[4];
+
         box.points(vertices);
+
         double area = cv::contourArea(contours[i]);
+
+        std::string text = std::to_string(area);
+
         if (area < 1000) {
             continue;
         }
+
         for (int j = 0; j < 4; j++)
         {
             cv::line(result, vertices[j], vertices[(j + 1) % 4], cv::Scalar(0, 0, 255), 3);
+
+            cv::circle(result, vertices[j], 5, cv::Scalar(0, 255, 0), -1);
+
+            cv::putText(result,text,cv::Point(box.center.x,box.center.y),cv::FONT_HERSHEY_SIMPLEX,0.7,cv::Scalar(0,255,0),2);
         }
     }
+
     currentImage = result.clone();
     displayImage(currentImage);
 
