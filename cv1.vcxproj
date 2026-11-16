@@ -109,8 +109,12 @@
     <QtRcc Include="cv1.qrc" />
     <QtUic Include="cv1.ui" />
     <QtMoc Include="cv1.h" />
+    <ClCompile Include="CameraWorker.cpp" />
     <ClCompile Include="cv1.cpp" />
     <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="CameraWorker.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

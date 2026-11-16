@@ -4,6 +4,7 @@
 #include <QPixmap>
 #include <QImage>
 #include <opencv2/imgproc.hpp>
+#include <opencv2/videoio.hpp>
 #include <QResizeEvent>
 #include <QSlider>
 #include <QFileInfo>
@@ -47,8 +48,9 @@ cv1::cv1(QWidget *parent)
     //connect(ui.cannybtn, &QPushButton::clicked, this, &cv1::cannyImage);
     connect(ui.actioncanny,&QAction::triggered,this ,&cv1::cannyImage);
 
-    ui.cannymaxSlider->setTracking(false);
-    ui.cannyminSlider->setTracking(false);
+    //false则关闭Slider的实时处理
+    //ui.cannymaxSlider->setTracking(false);
+    //ui.cannyminSlider->setTracking(false);
 
     connect(ui.cannymaxSlider, &QSlider::valueChanged, this, &cv1::cannySliderImage);
     connect(ui.cannyminSlider, &QSlider::valueChanged, this, &cv1::cannySliderImage);
@@ -78,6 +80,9 @@ cv1::cv1(QWidget *parent)
     connect(ui.actionimportimage, &QAction::triggered, this, &cv1::importImageFolder);
 
     connect(ui.imageListwidget, &QListWidget::itemClicked, this, &cv1::onImageItemClicked);
+
+    connect(ui.actiontestcamera, &QAction::triggered, this, &cv1::testCamera);
+
 }
 
 cv1::~cv1()
@@ -671,4 +676,40 @@ void cv1::contoursImage() {
         u8"轮廓检测",
         QString(u8"检测到%1个轮廓").arg(contours.size())
     );
+}
+void cv1::testCamera() {
+    cv::VideoCapture cap(0);
+
+    if (!cap.isOpened()) {
+        QMessageBox::warning(
+            this,
+            u8"错误",
+            u8"摄像头打开失败"
+        );
+        return;
+    }
+
+    cv::Mat frame;
+
+    if (!cap.read(frame) || frame.empty())
+    {
+        QMessageBox::warning(
+            this,
+            u8"错误",
+            u8"读取摄像头画面失败！"
+        );
+
+        cap.release();
+        return;
+    }
+
+    QMessageBox::information(
+        this,
+        u8"成功",
+        u8"摄像头打开成功，已经读取到一帧图像！"
+    );
+    originalImage = frame.clone();
+    currentImage = originalImage.clone();
+    displayImage(currentImage);
+    cap.release();
 }

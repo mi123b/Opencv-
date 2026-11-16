@@ -34,6 +34,7 @@ public slots:
     void contoursImage();
     void importImageFolder();
     void onImageItemClicked(QListWidgetItem* item);
+    void testCamera();
 private:
     Ui::cv1Class ui;
     cv::Mat originalImage;
