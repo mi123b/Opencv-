@@ -15,29 +15,37 @@ cv1::cv1(QWidget *parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
-    connect(ui.openButton, &QPushButton::clicked, this, &cv1::openImage);
-
+    //connect(ui.openButton, &QPushButton::clicked, this, &cv1::openImage);
+    connect(ui.actionopenimage, &QAction::triggered, this, &cv1::openImage);
     //反人类设计
     //connect(ui.openimagemenu, &QMenu::customContextMenuRequested, this, &cv1::openImage);
     //ui.openimagemenu->setContextMenuPolicy(Qt::CustomContextMenu);
 
-    connect(ui.btnGray, &QPushButton::clicked, this, &cv1::grayImage);
+    //connect(ui.btnGray, &QPushButton::clicked, this, &cv1::grayImage);
+    connect(ui.actiongray, &QAction::triggered, this, &cv1::grayImage);
 
-    connect(ui.fristbtn, &QPushButton::clicked, this, &cv1::fristImage);
+    //connect(ui.fristbtn, &QPushButton::clicked, this, &cv1::fristImage);
+    connect(ui.actionrestore, &QAction::triggered, this, &cv1::fristImage);
 
-    connect(ui.btntwo, &QPushButton::clicked, this, &cv1::twoImage);
+    //connect(ui.btntwo, &QPushButton::clicked, this, &cv1::twoImage);
+    connect(ui.actiontwo, &QAction::triggered, this, &cv1::twoImage);
 
-    connect(ui.btn_two, &QPushButton::clicked, this, &cv1::two_Image);
+    //connect(ui.btn_two, &QPushButton::clicked, this, &cv1::two_Image);
+    connect(ui.action_two, &QAction::triggered, this, &cv1::two_Image);
 
     connect(ui.twoSlider, &QSlider::valueChanged, this, &cv1::thresholdImage);
+    
+    //connect(ui.gaussianbtn, &QPushButton::clicked, this, &cv1::gaussianImage);
+    connect(ui.actiongaussian, &QAction::triggered, this, &cv1::gaussianImage);
 
-    connect(ui.gaussianbtn, &QPushButton::clicked, this, &cv1::gaussianImage);
+    //connect(ui.medianbtn, &QPushButton::clicked, this, &cv1::medianImage);
+    connect(ui.actionmedian, &QAction::triggered, this, &cv1::medianImage);
 
-    connect(ui.medianbtn, &QPushButton::clicked, this, &cv1::medianImage);
+    //connect(ui.bilateralbtn, &QPushButton::clicked, this, &cv1::bilateralImage);
+    connect(ui.actionbilateral, &QAction::triggered, this, &cv1::bilateralImage);
 
-    connect(ui.bilateralbtn, &QPushButton::clicked, this, &cv1::bilateralImage);
-
-    connect(ui.cannybtn, &QPushButton::clicked, this, &cv1::cannyImage);
+    //connect(ui.cannybtn, &QPushButton::clicked, this, &cv1::cannyImage);
+    connect(ui.actioncanny,&QAction::triggered,this ,&cv1::cannyImage);
 
     ui.cannymaxSlider->setTracking(false);
     ui.cannyminSlider->setTracking(false);
@@ -45,19 +53,30 @@ cv1::cv1(QWidget *parent)
     connect(ui.cannymaxSlider, &QSlider::valueChanged, this, &cv1::cannySliderImage);
     connect(ui.cannyminSlider, &QSlider::valueChanged, this, &cv1::cannySliderImage);
 
-    connect(ui.savebtn, &QPushButton::clicked, this, &cv1::saveImage);
+    //connect(ui.savebtn, &QPushButton::clicked, this, &cv1::saveImage);
+    connect(ui.actionsaveimage, &QAction::triggered, this, &cv1::saveImage);
 
-    connect(ui.medianbtn, &QPushButton::clicked, this, &cv1::medianImage);
+    //connect(ui.medianbtn, &QPushButton::clicked, this, &cv1::medianImage);
+    connect(ui.actionmedian, &QAction::triggered, this, &cv1::medianImage);
 
-    connect(ui.erodebtn, &QPushButton::clicked, this, &cv1::erodeImage);
+    //connect(ui.erodebtn, &QPushButton::clicked, this, &cv1::erodeImage);
+    connect(ui.actionerode, &QAction::triggered, this, &cv1::erodeImage);
 
-    connect(ui.dilatebtn, &QPushButton::clicked, this, &cv1::dilateImage);
+    //connect(ui.dilatebtn, &QPushButton::clicked, this, &cv1::dilateImage);
+    connect(ui.actiondilate, &QAction::triggered, this, &cv1::dilateImage);
 
-    connect(ui.openingbtn, &QPushButton::clicked, this, &cv1::openingImage);
-    connect(ui.closingbtn, &QPushButton::clicked, this, &cv1::closingImage);
+    //connect(ui.openingbtn, &QPushButton::clicked, this, &cv1::openingImage);
+    connect(ui.actionopening, &QAction::triggered, this, &cv1::openingImage);
 
-    connect(ui.contoursbtn, &QPushButton::clicked, this, &cv1::contoursImage);
-    connect(ui.importFoldeerbtn, &QPushButton::clicked, this, &cv1::importImageFolder);
+    //connect(ui.closingbtn, &QPushButton::clicked, this, &cv1::closingImage);
+    connect(ui.actionclosing, &QAction::triggered, this, &cv1::closingImage);
+
+    //connect(ui.contoursbtn, &QPushButton::clicked, this, &cv1::contoursImage);
+    connect(ui.actioncontours, &QAction::triggered, this, &cv1::contoursImage);
+
+    //connect(ui.importFoldeerbtn, &QPushButton::clicked, this, &cv1::importImageFolder);
+    connect(ui.actionimportimage, &QAction::triggered, this, &cv1::importImageFolder);
+
     connect(ui.imageListwidget, &QListWidget::itemClicked, this, &cv1::onImageItemClicked);
 }
 

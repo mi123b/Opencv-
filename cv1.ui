@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1307</width>
-    <height>586</height>
+    <height>574</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -18,130 +18,14 @@
     <property name="geometry">
      <rect>
       <x>6</x>
-      <y>19</y>
-      <width>1281</width>
-      <height>511</height>
+      <y>-1</y>
+      <width>1297</width>
+      <height>531</height>
      </rect>
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
      <item>
       <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <layout class="QVBoxLayout" name="verticalLayout">
-         <item>
-          <widget class="QPushButton" name="openButton">
-           <property name="text">
-            <string>打开图片</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="importFoldeerbtn">
-           <property name="text">
-            <string>打开文件夹</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="savebtn">
-           <property name="text">
-            <string>保存图像</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="fristbtn">
-           <property name="text">
-            <string>还原图片</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="btnGray">
-           <property name="text">
-            <string>灰度转化</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="btntwo">
-           <property name="text">
-            <string>二值化</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="btn_two">
-           <property name="text">
-            <string>反向二值化</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="gaussianbtn">
-           <property name="text">
-            <string>高斯模糊</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="medianbtn">
-           <property name="text">
-            <string>中值滤波</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="bilateralbtn">
-           <property name="text">
-            <string>双边滤波</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="cannybtn">
-           <property name="text">
-            <string>canny边缘</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="dilatebtn">
-           <property name="text">
-            <string>图像膨胀</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="erodebtn">
-           <property name="text">
-            <string>图像腐蚀</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="openingbtn">
-           <property name="text">
-            <string>开运算</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="closingbtn">
-           <property name="text">
-            <string>闭运算</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="contoursbtn">
-           <property name="text">
-            <string>轮廓检测</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
        <item>
         <widget class="QListWidget" name="imageListwidget"/>
        </item>
@@ -266,10 +150,56 @@
    </property>
    <widget class="QMenu" name="openimagemenu">
     <property name="title">
-     <string>打开图片</string>
+     <string>文件</string>
     </property>
+    <addaction name="actionopenimage"/>
+    <addaction name="actionimportimage"/>
+    <addaction name="actionsaveimage"/>
+    <addaction name="actionrestore"/>
+   </widget>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>图像处理</string>
+    </property>
+    <addaction name="actiongray"/>
+    <addaction name="actiontwo"/>
+    <addaction name="action_two"/>
+   </widget>
+   <widget class="QMenu" name="menu_2">
+    <property name="title">
+     <string>滤波</string>
+    </property>
+    <addaction name="actiongaussian"/>
+    <addaction name="actionmedian"/>
+    <addaction name="actionbilateral"/>
+   </widget>
+   <widget class="QMenu" name="menu_3">
+    <property name="title">
+     <string>边缘检测</string>
+    </property>
+    <addaction name="actioncanny"/>
+   </widget>
+   <widget class="QMenu" name="tuxiancl">
+    <property name="title">
+     <string>形态学</string>
+    </property>
+    <addaction name="actiondilate"/>
+    <addaction name="actionerode"/>
+    <addaction name="actionopening"/>
+    <addaction name="actionclosing"/>
+   </widget>
+   <widget class="QMenu" name="menu_4">
+    <property name="title">
+     <string>轮廓分析</string>
+    </property>
+    <addaction name="actioncontours"/>
    </widget>
    <addaction name="openimagemenu"/>
+   <addaction name="menu"/>
+   <addaction name="menu_2"/>
+   <addaction name="menu_3"/>
+   <addaction name="tuxiancl"/>
+   <addaction name="menu_4"/>
   </widget>
   <widget class="QToolBar" name="mainToolBar">
    <attribute name="toolBarArea">
@@ -279,6 +209,86 @@
     <bool>false</bool>
    </attribute>
   </widget>
+  <action name="actionopenimage">
+   <property name="text">
+    <string>打开图片</string>
+   </property>
+  </action>
+  <action name="actionimportimage">
+   <property name="text">
+    <string>打开文件夹</string>
+   </property>
+  </action>
+  <action name="actionsaveimage">
+   <property name="text">
+    <string>保存图片</string>
+   </property>
+  </action>
+  <action name="actiongray">
+   <property name="text">
+    <string>灰度转化</string>
+   </property>
+  </action>
+  <action name="actiontwo">
+   <property name="text">
+    <string>二值化</string>
+   </property>
+  </action>
+  <action name="action_two">
+   <property name="text">
+    <string>反向二值化</string>
+   </property>
+  </action>
+  <action name="actionrestore">
+   <property name="text">
+    <string>还原图片</string>
+   </property>
+  </action>
+  <action name="actiongaussian">
+   <property name="text">
+    <string>高斯模糊</string>
+   </property>
+  </action>
+  <action name="actionmedian">
+   <property name="text">
+    <string>中值滤波</string>
+   </property>
+  </action>
+  <action name="actionbilateral">
+   <property name="text">
+    <string>双边滤波</string>
+   </property>
+  </action>
+  <action name="actioncanny">
+   <property name="text">
+    <string>canny边缘</string>
+   </property>
+  </action>
+  <action name="actiondilate">
+   <property name="text">
+    <string>图像膨胀</string>
+   </property>
+  </action>
+  <action name="actionerode">
+   <property name="text">
+    <string>图像腐蚀</string>
+   </property>
+  </action>
+  <action name="actionopening">
+   <property name="text">
+    <string>开运算</string>
+   </property>
+  </action>
+  <action name="actionclosing">
+   <property name="text">
+    <string>闭运算</string>
+   </property>
+  </action>
+  <action name="actioncontours">
+   <property name="text">
+    <string>轮廓检测</string>
+   </property>
+  </action>
  </widget>
  <layoutdefault spacing="6" margin="11"/>
  <resources>
