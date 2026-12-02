@@ -16,6 +16,17 @@ cv1::cv1(QWidget *parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
+
+    cameraThread = new QThread(this);
+
+    cameraWorker = new CameraWorker();
+
+    cameraWorker->moveToThread(cameraThread);
+
+    cameraThread->start();
+
+    connect(cameraThread,&QThread::started,cameraWorker,&CameraWorker::startCamera);
+
     //connect(ui.openButton, &QPushButton::clicked, this, &cv1::openImage);
     connect(ui.actionopenimage, &QAction::triggered, this, &cv1::openImage);
     //反人类设计

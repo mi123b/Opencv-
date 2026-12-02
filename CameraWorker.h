@@ -21,6 +21,7 @@ signals:
     // 摄像头打开失败时，发送错误信息
     void cameraError(QString message);
 
+    void frameReady(QImage original,QImage processed);
 public slots:
 
     // 开启摄像头
