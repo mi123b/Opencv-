@@ -109,8 +109,10 @@
     <QtRcc Include="cv1.qrc" />
     <QtUic Include="cv1.ui" />
     <QtMoc Include="cv1.h" />
+    <QtMoc Include="VisionStudioWindow.h" />
     <ClCompile Include="CameraWorker.cpp" />
     <ClCompile Include="cv1.cpp" />
+    <ClCompile Include="VisionStudioWindow.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
