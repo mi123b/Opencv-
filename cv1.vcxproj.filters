@@ -32,7 +32,13 @@
     <QtMoc Include="cv1.h">
       <Filter>Header Files</Filter>
     </QtMoc>
+    <QtMoc Include="VisionStudioWindow.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
     <ClCompile Include="cv1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="VisionStudioWindow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
